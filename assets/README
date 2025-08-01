@@ -1,0 +1,27 @@
+
+## Features
+
+- Lists EBS snapshots owned by the account.
+- Deletes snapshots not attached to any volume or whose volume is gone.
+- Detects running EC2 instances with low utilization (can be extended).
+- Sends notifications via SNS (if configured).
+
+## Setup
+
+### Prerequisites
+- AWS IAM Role with permissions:
+  - `ec2:DescribeSnapshots`
+  - `ec2:DescribeInstances`
+  - `ec2:DescribeVolumes`
+  - `ec2:DeleteSnapshot`
+  - `cloudwatch:GetMetricStatistics` *(if you extend for utilization)*
+  - `sns:Publish` *(optional)*
+  - `AWSLambdaBasicExecutionRole` (for logging)
+
+### Deployment
+
+1. Create or update the IAM role and attach the required policy.
+2. Package and deploy the Lambda (example CLI):
+   ```bash
+   zip function.zip lambda_function.py
+   aws lambda update-function-code --function-name <your-function> --zip-file fileb://function.zip
